@@ -1,0 +1,104 @@
+{
+  "name": "lakepilot-orchestration-demo",
+  "displayName": "LakePilot Orchestration Demo",
+  "description": "Clean-slate multi-agent orchestration demo for LakePilot",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onChatParticipant:lakepilot.orchestrator"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "LakePilot",
+      "properties": {
+        "lakepilot.deployment.autoApply": {
+          "type": "boolean",
+          "default": false,
+          "description": "When enabled, Apply & Deploy runs the Databricks CLI (databricks bundle deploy) after writing assets. When disabled, assets are only staged to the output folder."
+        },
+        "lakepilot.deployment.outputFolder": {
+          "type": "string",
+          "default": ".lakepilot/deploy",
+          "description": "Workspace-relative folder where LakePilot materializes deployable Databricks and Power BI assets on Apply & Deploy."
+        },
+        "lakepilot.reports.outputFolder": {
+          "type": "string",
+          "default": ".lakepilot/reports",
+          "description": "Workspace-relative folder where LakePilot writes the local Markdown run report after each plan/work run."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "lakepilot.runOrchestrationDemo",
+        "title": "LakePilot: Work From Databricks Workspace"
+      },
+      {
+        "command": "lakepilot.plan",
+        "title": "LakePilot: Plan With Databricks Workspace"
+      },
+      {
+        "command": "lakepilot.work",
+        "title": "LakePilot: Work With Databricks Workspace"
+      },
+      {
+        "command": "lakepilot.showDraftReview",
+        "title": "LakePilot: Show Draft Review"
+      },
+      {
+        "command": "lakepilot.openLastReport",
+        "title": "LakePilot: Open Last Report"
+      }
+    ],
+    "chatParticipants": [
+      {
+        "id": "lakepilot.orchestrator",
+        "name": "lakepilot",
+        "fullName": "LakePilot Orchestrator",
+        "description": "Plan or draft Databricks-first LakePilot work with adaptive specialist agents.",
+        "commands": [
+          {
+            "name": "plan",
+            "description": "Select a Databricks workspace, infer needed agents, and review an adaptive plan"
+          },
+          {
+            "name": "work",
+            "description": "Select a Databricks workspace, review a plan, then generate request-specific drafts"
+          },
+          {
+            "name": "orchestrate",
+            "description": "Alias for /work"
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.125.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
